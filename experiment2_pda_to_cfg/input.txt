@@ -1,0 +1,36 @@
+# 题目2：实验二题目2
+# M = ({q, p}, {0, 1}, {A, B, C}, δ, q, A, Φ)
+# δ定义为：
+# δ(q,0,A) = {(q,B), (q,BB)}
+# δ(q,1,A) = {(q,C), (q,CC)}
+# δ(q,0,B) = {(q,BB), (q,BBB), (p,ε)}
+# δ(q,1,B) = {(q,CB), (q,CCB)}
+# δ(q,0,C) = {(q,BC), (q,BBC)}
+# δ(q,1,C) = {(q,CC), (q,CCC), (p,ε)}
+# δ(p,0,B) = {(p,ε)}
+# δ(p,1,C) = {(p,ε)}
+# ------------------------------------------------------------
+states: q,p
+input_alphabet: 0,1
+stack_alphabet: A,B,C
+start_state: q
+start_stack: A
+accept_states:
+
+transitions:
+q,0,A -> q,B
+q,0,A -> q,BB
+q,1,A -> q,C
+q,1,A -> q,CC
+q,0,B -> q,BB
+q,0,B -> q,BBB
+q,0,B -> p,ε
+q,1,B -> q,CB
+q,1,B -> q,CCB
+q,0,C -> q,BC
+q,0,C -> q,BBC
+q,1,C -> q,CC
+q,1,C -> q,CCC
+q,1,C -> p,ε
+p,0,B -> p,ε
+p,1,C -> p,ε
